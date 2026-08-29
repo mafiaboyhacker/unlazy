@@ -116,6 +116,14 @@ check("all executable sources retain the Node 16 floor", () => {
   return bad.length ? "newer runtime claim in: " + bad.join(", ") : null;
 });
 
+check("package.json engines.node stays the Node 16 floor", () => {
+  const pkg = JSON.parse(read("package.json"));
+  const node = pkg.engines && pkg.engines.node;
+  return node === ">=16"
+    ? null
+    : "package.json engines.node must be \">=16\", got " + JSON.stringify(node);
+});
+
 check("the PLAN template carries a revisioned contract denominator", () => {
   const plan = read("templates/PLAN.md");
   const required = [
